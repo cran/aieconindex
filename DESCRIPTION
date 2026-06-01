@@ -1,6 +1,6 @@
 Package: aieconindex
 Title: Access the 'Anthropic Economic Index' Dataset
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
 Description: Provides clean, tidy access to the 'Anthropic Economic Index'
     (AEI) dataset hosted on 'Hugging Face'
@@ -34,8 +34,8 @@ Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2026-05-10 07:50:04 UTC; charlescoverdale
+Packaged: 2026-05-31 19:22:31 UTC; charlescoverdale
 Author: Charles Coverdale [aut, cre]
 Maintainer: Charles Coverdale <charlesfcoverdale@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-05-13 20:10:02 UTC
+Date/Publication: 2026-06-01 05:10:27 UTC
