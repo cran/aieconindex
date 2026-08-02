@@ -21,6 +21,18 @@ knitr::opts_chunk$set(
 # head(df)
 
 ## -----------------------------------------------------------------------------
+# df <- aei_index("2026-06-26", source = "claude_ai")
+# may <- df[df$date_start == max(df$date_start), ]
+
+## -----------------------------------------------------------------------------
+# uk <- aei_geography("2026-06-26", country = "GBR")
+# subs <- aei_geography("2026-06-26", geography = "subregion")
+
+## -----------------------------------------------------------------------------
+# exposure <- aei_labor_market("job_exposure")
+# penetration <- aei_labor_market("task_penetration")
+
+## -----------------------------------------------------------------------------
 # soc <- aei_download("2025-03-27", "SOC_Structure.csv")
 # hierarchy <- aei_download("2025-09-15",
 #                           "data/output/request_hierarchy_tree_claude_ai.json")

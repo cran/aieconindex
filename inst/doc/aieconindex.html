@@ -377,15 +377,34 @@ late 2025); this function papers over that variation.</p>
 traffic (<code>&quot;claude_ai&quot;</code>) and first-party API traffic
 (<code>&quot;1p_api&quot;</code>). The <code>variant</code> argument selects
 between raw counts (<code>&quot;raw&quot;</code>) and tables already enriched with
-O*NET and SOC metadata (<code>&quot;enriched&quot;</code>).</p>
+O*NET and SOC metadata (<code>&quot;enriched&quot;</code>); it is ignored for
+releases from 2026-06-26 onwards, which ship a single file per
+source.</p>
+<p>From the 2026-06-26 release the AEI publishes calendar-month
+aggregates: one row per date window, geography, category, and metric,
+with <code>geo_level</code>, <code>category_name</code>,
+<code>hierarchy_level</code>, <code>metric_id</code>, and
+<code>node_name</code> columns. A release can contain more than one
+month; filter on <code>date_start</code> for a single window.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">aei_index</span>(<span class="st">&quot;2026-06-26&quot;</span>, <span class="at">source =</span> <span class="st">&quot;claude_ai&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>may <span class="ot">&lt;-</span> df[df<span class="sc">$</span>date_start <span class="sc">==</span> <span class="fu">max</span>(df<span class="sc">$</span>date_start), ]</span></code></pre></div>
+<p>Geographic slices work across schemas. In the monthly schema,
+subregions carry ISO 3166-2 codes (US states appear as
+<code>&quot;US-CA&quot;</code>):</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>uk <span class="ot">&lt;-</span> <span class="fu">aei_geography</span>(<span class="st">&quot;2026-06-26&quot;</span>, <span class="at">country =</span> <span class="st">&quot;GBR&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>subs <span class="ot">&lt;-</span> <span class="fu">aei_geography</span>(<span class="st">&quot;2026-06-26&quot;</span>, <span class="at">geography =</span> <span class="st">&quot;subregion&quot;</span>)</span></code></pre></div>
+<p>Anthropic also publishes standalone labor market impact tables
+alongside the dated releases:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>exposure <span class="ot">&lt;-</span> <span class="fu">aei_labor_market</span>(<span class="st">&quot;job_exposure&quot;</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>penetration <span class="ot">&lt;-</span> <span class="fu">aei_labor_market</span>(<span class="st">&quot;task_penetration&quot;</span>)</span></code></pre></div>
 </div>
 <div id="fetching-arbitrary-files" class="section level2">
 <h2>Fetching arbitrary files</h2>
 <p>For files that aren’t covered by <code>aei_index()</code>, use
 <code>aei_download()</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>soc <span class="ot">&lt;-</span> <span class="fu">aei_download</span>(<span class="st">&quot;2025-03-27&quot;</span>, <span class="st">&quot;SOC_Structure.csv&quot;</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>hierarchy <span class="ot">&lt;-</span> <span class="fu">aei_download</span>(<span class="st">&quot;2025-09-15&quot;</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>                          <span class="st">&quot;data/output/request_hierarchy_tree_claude_ai.json&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>soc <span class="ot">&lt;-</span> <span class="fu">aei_download</span>(<span class="st">&quot;2025-03-27&quot;</span>, <span class="st">&quot;SOC_Structure.csv&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>hierarchy <span class="ot">&lt;-</span> <span class="fu">aei_download</span>(<span class="st">&quot;2025-09-15&quot;</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>                          <span class="st">&quot;data/output/request_hierarchy_tree_claude_ai.json&quot;</span>)</span></code></pre></div>
 <p>CSV files come back as data frames; JSON files come back as parsed
 lists.</p>
 </div>
@@ -394,7 +413,7 @@ lists.</p>
 <p>All data-returning functions emit an object of class
 <code>aei_tbl</code>: a <code>data.frame</code> with provenance metadata
 stored in the <code>aei_query</code> attribute. Inspect it directly:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">attr</span>(df, <span class="st">&quot;aei_query&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">attr</span>(df, <span class="st">&quot;aei_query&quot;</span>)</span></code></pre></div>
 <p>The class also dispatches a custom <code>print()</code>,
 <code>summary()</code>, and <code>[</code> method that preserves the
 metadata when the table is subset.</p>
@@ -412,7 +431,7 @@ clear it with <code>aei_cache_clear()</code>.</p>
 <p>The Anthropic Economic Index dataset is released under Creative
 Commons Attribution 4.0 International (CC-BY-4.0). When you use the data
 in published work, cite it.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">aei_cite</span>(<span class="st">&quot;2026-03-24&quot;</span>, <span class="at">format =</span> <span class="st">&quot;bibtex&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">aei_cite</span>(<span class="st">&quot;2026-03-24&quot;</span>, <span class="at">format =</span> <span class="st">&quot;bibtex&quot;</span>)</span></code></pre></div>
 <p><code>aei_cite()</code> accepts
 <code>format = c(&quot;text&quot;, &quot;bibtex&quot;, &quot;bibentry&quot;)</code> and either a
 release id or <code>&quot;all&quot;</code> (the default) to cite the project as a
