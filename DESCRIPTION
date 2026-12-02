@@ -1,6 +1,6 @@
 Package: aieconindex
 Title: Access the 'Anthropic Economic Index' Dataset
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: person("Charles", "Coverdale", email = "charlesfcoverdale@gmail.com", role = c("aut", "cre"))
 Description: Provides clean, tidy access to the 'Anthropic Economic Index'
     (AEI) dataset hosted on 'Hugging Face'
@@ -27,16 +27,16 @@ Encoding: UTF-8
 Language: en-US
 URL: https://github.com/charlescoverdale/aieconindex
 BugReports: https://github.com/charlescoverdale/aieconindex/issues
-RoxygenNote: 7.3.3
 Depends: R (>= 4.1.0)
 Imports: cli (>= 3.6.0), httr2 (>= 1.0.0), jsonlite, stats, tools,
         utils
 Suggests: knitr, rmarkdown, testthat (>= 3.0.0), withr
 VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-08-02 09:58:12 UTC; charlescoverdale
+Packaged: 2026-12-02 19:53:49 UTC; charlescoverdale
 Author: Charles Coverdale [aut, cre]
 Maintainer: Charles Coverdale <charlesfcoverdale@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-08-02 10:10:02 UTC
+Date/Publication: 2026-12-02 21:00:15 UTC
